@@ -375,7 +375,6 @@ body {
 .social-link[aria-hidden="true"] { cursor: default; }
 .app-button[aria-disabled="true"] { cursor: not-allowed; }
 
- 
 /* ---- Hero entrance: one choreography, lead = headline ---- */
 .hero-content h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .hero-content h1 .line > span { display: inline-block; animation: line-up 760ms var(--ease-out) both; }

@@ -104,7 +104,7 @@
     });
   }
 
-  // Story: the phone screen follows the feature in the reading zone.
+  // Story: the phone screen follows the feature in the reading zone (opacity/transform only).
   const items = [...document.querySelectorAll('.story-item')];
   const screens = [...document.querySelectorAll('#storyScreens img')];
   if (items.length && 'IntersectionObserver' in window) {
