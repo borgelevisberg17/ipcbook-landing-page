@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f2ec">
     <meta name="description" content="Descubra o IPCbook: uma forma mais simples de explorar e organizar a biblioteca escolar.">
+    <link rel="icon" href="assets/images/logo.webp" type="image/webp">
+    <meta property="og:title" content="IPCbook | App de Biblioteca Escolar">
+    <meta property="og:description" content="Encontre, reserve e gerencie livros da biblioteca escolar na palma da mão.">
+    <meta property="og:image" content="assets/images/ipcbook2.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <title>IPCbook | App de Biblioteca Escolar</title>
@@ -20,7 +24,7 @@
         <div class="container">
             <nav class="nav" aria-label="Navegação principal">
                 <a href="#home" class="logo" aria-label="IPCbook — início">
-                    <img class="ipcbooklogo"src="assets/images/logo1.png" alt="logo do ipcbook" />
+                    <img class="ipcbooklogo"src="assets/images/logo.webp" alt="logo do ipcbook" />
                     <span>IPCbook</span>
                 </a>
                 <ul class="nav-links">
@@ -62,7 +66,7 @@
         <div class="container">
             <div class="hero-container">
                 <div class="hero-content">
-                    <h1>Sua biblioteca escolar <span class="text-primary">na palma da mão</span></h1>
+                    <h1 aria-label="Sua biblioteca escolar na palma da mão"><span class="line" aria-hidden="true"><span>Sua biblioteca</span></span> <span class="line" aria-hidden="true"><span>escolar <em class="text-primary">na</em></span></span> <span class="line" aria-hidden="true"><span class="text-primary">palma da mão</span></span></h1>
                     <p>O IPCbook é um aplicativo moderno que transforma a experiência da biblioteca escolar, permitindo que estudantes encontrem, reservem e gerenciem livros de forma simples e rápida.</p>
                     <div class="hero-cta">
                         <a href="#download" class="btn btn-primary">Baixar Agora</a>
@@ -70,7 +74,7 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="assets/images/ipcbook8.png" alt="Ecrã do aplicativo IPCbook" fetchpriority="high">
+                    <div class="device"><div class="screens"><img class="is-active" src="assets/images/ipcbook2.webp" width="540" height="1200" alt="Ecrã inicial do aplicativo IPCbook com categorias de livros" fetchpriority="high"></div></div>
                     <div class="hero-badge badge-1">
                         <i class="fas fa-book"></i>
                         <span>+5000 Livros</span>
@@ -84,85 +88,30 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features section" id="features">
-        <div class="container">
-            <h2 class="section-title text-center">Recursos Incríveis</h2>
-            <p class="section-subtitle text-center">Descubra as funcionalidades que tornam o IPCbook a melhor opção para sua escola</p>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon blue">
-                        <i class="fas fa-search"></i>
+    <!-- Features / Story -->
+    <section class="story section" id="features">
+        <div class="container story-grid">
+            <div class="story-phone">
+                <div class="device">
+                    <div class="screens" id="storyScreens">
+                        <img class="is-active" src="assets/images/ipcbook4.webp" width="540" height="1200" alt="Ecrã de descoberta com pesquisa e categorias" loading="lazy">
+                        <img src="assets/images/ipcbook7.webp" width="540" height="1200" alt="Ecrã de agendamento de livros" loading="lazy">
+                        <img src="assets/images/ipcbook3.webp" width="540" height="1200" alt="Menu lateral com notificações" loading="lazy">
+                        <img src="assets/images/ipcbook6.webp" width="540" height="1200" alt="Ecrã de detalhes de um livro" loading="lazy">
+                        <img src="assets/images/ipcbook2.webp" width="540" height="1200" alt="Ecrã inicial com categorias" loading="lazy">
+                        <img src="assets/images/ipcbook5.webp" width="540" height="1200" alt="Lista de livros do acervo" loading="lazy">
                     </div>
-                    <h3 class="feature-title">Busca Avançada</h3>
-                    <p class="feature-description">Encontre livros por título, autor, gênero ou palavras-chave com nossa poderosa ferramenta de busca.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon purple">
-                        <i class="fas fa-qrcode"></i>
-                    </div>
-                    <h3 class="feature-title">Escaneamento QR</h3>
-                    <p class="feature-description">Escaneie o código QR dos livros para empréstimo rápido sem filas ou burocracia.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon pink">
-                        <i class="fas fa-bell"></i>
-                    </div>
-                    <h3 class="feature-title">Notificações</h3>
-                    <p class="feature-description">Receba lembretes sobre datas de devolução e notificações sobre novos livros disponíveis.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon blue">
-                        <i class="fas fa-bookmark"></i>
-                    </div>
-                    <h3 class="feature-title">Lista de Desejos</h3>
-                    <p class="feature-description">Marque livros para ler depois e receba notificações quando estiverem disponíveis.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon purple">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3 class="feature-title">Comunidade</h3>
-                    <p class="feature-description">Conecte-se com outros leitores, compartilhe resenhas e recomendações de livros.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon pink">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3 class="feature-title">Estatísticas</h3>
-                    <p class="feature-description">Acompanhe seu progresso de leitura, gêneros favoritos e hábitos de leitura ao longo do tempo.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- App Screenshots -->
-    <section class="app-screenshots section">
-        <div class="container">
-            <h2 class="section-title text-center">Conheça o App</h2>
-            <p class="section-subtitle text-center">Uma interface intuitiva e moderna para transformar sua experiência de leitura</p>
-            
-            <div class="screenshots-container">
-                <div class="screenshots-grid" style="display: flex; overflow-x: auto; gap: 20px; padding: 20px 0; scroll-snap-type: x mandatory;">
-                    <div class="screenshot-item" style="flex: 0 0 280px; scroll-snap-align: start;">
-                        <img src="assets/images/ipcbook1.png" alt="App Screenshot" class="screenshot-img" loading="lazy">
-                    </div>
-                    <div class="screenshot-item" style="flex: 0 0 280px; scroll-snap-align: start;">
-                        <img src="assets/images/ipcbook4.png" alt="App Screenshot" class="screenshot-img">
-                    </div>
-                    <div class="screenshot-item" style="flex: 0 0 280px; scroll-snap-align: start;">
-                        <img src="assets/images/ipcbook2.png" alt="App Screenshot" class="screenshot-img">
-                    </div>
-                    <div class="screenshot-item" style="flex: 0 0 280px; scroll-snap-align: start;">
-                        <img src="assets/images/ipcbook3.png" alt="App Screenshot" class="screenshot-img">
-                    </div>
-                </div>
+            <div class="story-list">
+                <h2 class="section-title">Recursos Incríveis</h2>
+                <p class="section-subtitle">Descubra as funcionalidades que tornam o IPCbook a melhor opção para sua escola</p>
+                <article class="story-item is-active" data-screen="0"><span class="story-index">01</span><h3 class="feature-title">Busca Avançada</h3><p class="feature-description">Encontre livros por título, autor, gênero ou palavras-chave com nossa poderosa ferramenta de busca.</p></article>
+                <article class="story-item" data-screen="1"><span class="story-index">02</span><h3 class="feature-title">Escaneamento QR</h3><p class="feature-description">Escaneie o código QR dos livros para empréstimo rápido sem filas ou burocracia.</p></article>
+                <article class="story-item" data-screen="2"><span class="story-index">03</span><h3 class="feature-title">Notificações</h3><p class="feature-description">Receba lembretes sobre datas de devolução e notificações sobre novos livros disponíveis.</p></article>
+                <article class="story-item" data-screen="3"><span class="story-index">04</span><h3 class="feature-title">Lista de Desejos</h3><p class="feature-description">Marque livros para ler depois e receba notificações quando estiverem disponíveis.</p></article>
+                <article class="story-item" data-screen="4"><span class="story-index">05</span><h3 class="feature-title">Comunidade</h3><p class="feature-description">Conecte-se com outros leitores, compartilhe resenhas e recomendações de livros.</p></article>
+                <article class="story-item" data-screen="5"><span class="story-index">06</span><h3 class="feature-title">Estatísticas</h3><p class="feature-description">Acompanhe seu progresso de leitura, gêneros favoritos e hábitos de leitura ao longo do tempo.</p></article>
             </div>
         </div>
     </section>
@@ -264,7 +213,7 @@
             <div class="footer-grid">
                 <div>
                     <a href="#home" class="footer-logo" aria-label="IPCbook — início">
-                        <img class="ipcbooklogo" src="assets/images/logo1.png" alt="logo do ipcbook" />
+                        <img class="ipcbooklogo" src="assets/images/logo.webp" alt="logo do ipcbook" />
                         <span>IPCbook</span>
                     </a>
                     <p class="footer-description">Transformando bibliotecas escolares com tecnologia e inovação.</p>
