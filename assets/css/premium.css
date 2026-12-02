@@ -374,3 +374,53 @@ body {
 .skip-link:focus { transform: translateY(0); }
 .social-link[aria-hidden="true"] { cursor: default; }
 .app-button[aria-disabled="true"] { cursor: not-allowed; }
+
+ 
+/* ---- Hero entrance: one choreography, lead = headline ---- */
+.hero-content h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero-content h1 .line > span { display: inline-block; animation: line-up 760ms var(--ease-out) both; }
+.hero-content h1 .line:nth-child(2) > span { animation-delay: 70ms; }
+.hero-content h1 .line:nth-child(3) > span { animation-delay: 140ms; }
+.hero-content h1 em { font-style: normal; color: var(--primary); }
+.hero-content p, .hero-cta { animation: soft-in 600ms var(--ease-out) 280ms both; }
+.hero-cta { animation-delay: 360ms; }
+.hero-image { animation: soft-in 900ms var(--ease-out) 120ms both; }
+@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes soft-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---- Device frame (replaces the letterboxed screenshot) ---- */
+.device { width: min(290px, 100%); padding: 9px; border-radius: 46px; background: #101210;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.5), 0 50px 90px -20px rgba(32,35,31,.38), 0 18px 36px -12px rgba(32,35,31,.22); }
+.device .screens { position: relative; aspect-ratio: 9 / 20; overflow: hidden; border-radius: 37px; background: #181a18; }
+.device img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-image .device img, .hero-image:hover .device img { max-height: none; border-radius: 0; box-shadow: none; transform: none; }
+.hero-image { perspective: none; }
+.hero-image .device { transform: rotate(2deg); }
+
+/* ---- Story: sticky phone, screen follows the feature being read ---- */
+.story { background: #fff; }
+.story-grid { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 120px); align-items: start; }
+.story-phone { position: sticky; top: 14vh; display: flex; justify-content: center; }
+.story .section-title, .story .section-subtitle { margin-left: 0; text-align: left; }
+.story .section-subtitle { margin-bottom: 8vh; }
+.story-item { min-height: 54vh; padding: 5vh 0 0; border-top: 1px solid var(--line); opacity: .38; transition: opacity 240ms ease-out; }
+.story-item.is-active { opacity: 1; }
+.story-index { display: block; margin-bottom: 18px; color: var(--primary); font-family: 'DM Serif Display', Georgia, serif; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.story-item .feature-title { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(2rem, 3.6vw, 3.3rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+.story-item .feature-description { max-width: 46ch; margin-top: 16px; font-size: 1.05rem; }
+.story-item:last-child { min-height: 40vh; }
+.screens img { opacity: 0; transform: scale(1.025); transition: opacity 260ms ease-out, transform 420ms var(--ease-out); }
+.screens img.is-active { opacity: 1; transform: none; }
+.hero-image .screens img { opacity: 1; }
+@media (max-width: 860px) {
+  .story-grid { grid-template-columns: 1fr; gap: 0; }
+  .story-phone { top: 76px; z-index: 5; padding: 12px 0; background: linear-gradient(#fff 82%, rgba(255,255,255,0)); }
+  .story-phone .device { width: 150px; padding: 6px; border-radius: 28px; }
+  .story-phone .screens { border-radius: 22px; }
+  .story-item { min-height: 36vh; }
+  .hero-image .device { width: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-content h1 .line > span, .hero-content p, .hero-cta, .hero-image { animation: none !important; }
+  .screens img, .story-item { transition: none !important; }
+}
