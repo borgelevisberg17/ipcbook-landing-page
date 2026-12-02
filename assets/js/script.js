@@ -1,55 +1,106 @@
-        // Mobile Menu
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileMenuClose = document.getElementById('mobileMenuClose');
-        const overlay = document.getElementById('overlay');
+(() => {
+  'use strict';
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('active');
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        });
+  const body = document.body;
+  const menuButton = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeButton = document.getElementById('mobileMenuClose');
+  const overlay = document.getElementById('overlay');
+  const header = document.querySelector('.header');
+  let previousOverflow = '';
+  let returnFocus = null;
 
-        mobileMenuClose.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-            overlay.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
+  const isMenuOpen = () => mobileMenu?.classList.contains('active') ?? false;
 
-        overlay.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-            overlay.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
+  function openMenu() {
+    if (!mobileMenu || !overlay || !menuButton) return;
+    returnFocus = document.activeElement;
+    previousOverflow = body.style.overflow;
+    mobileMenu.classList.add('active');
+    overlay.classList.add('active');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    overlay.setAttribute('aria-hidden', 'false');
+    menuButton.setAttribute('aria-expanded', 'true');
+    body.style.overflow = 'hidden';
+    mobileMenu.querySelector('a[href]')?.focus({ preventScroll: true });
+  }
 
-        // Header Scroll Effect
-        const header = document.querySelector('.header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+  function closeMenu(restoreFocus = true) {
+    if (!mobileMenu || !overlay || !menuButton) return;
+    mobileMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('aria-hidden', 'true');
+    menuButton.setAttribute('aria-expanded', 'false');
+    body.style.overflow = previousOverflow;
+    if (restoreFocus && returnFocus instanceof HTMLElement) returnFocus.focus({ preventScroll: true });
+  }
 
-        // Smooth Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    mobileMenu.classList.remove('active');
-                    overlay.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                    
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
+  menuButton?.addEventListener('click', () => isMenuOpen() ? closeMenu() : openMenu());
+  closeButton?.addEventListener('click', () => closeMenu());
+  overlay?.addEventListener('click', () => closeMenu());
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isMenuOpen()) closeMenu();
+    if (event.key === 'Tab' && isMenuOpen() && mobileMenu) {
+      const focusable = [...mobileMenu.querySelectorAll('a[href], button:not([disabled])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  mobileMenu?.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener('click', () => closeMenu(true));
+  });
+
+  // Header state is updated once on load and then on passive scroll.
+  function updateHeader() {
+    header?.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  // Native scroll behavior + fixed-header offset via scroll-padding-top.
+  document.querySelectorAll('a[href^="#"]:not([aria-disabled="true"])').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const targetId = link.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const target = document.getElementById(decodeURIComponent(targetId.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      if (isMenuOpen()) closeMenu(true);
+      target.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+      if (history.replaceState) history.replaceState(null, '', targetId);
+    });
+  });
+
+  // Reveal key groups only; each group enters as one visual unit.
+  const revealTargets = document.querySelectorAll(
+    '.hero-content, .hero-image, .feature-card, .screenshot-item, .step-card, .testimonial-card, .cta-title, .cta-subtitle, .app-buttons'
+  );
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries, instance) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        instance.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+    revealTargets.forEach((element) => {
+      element.classList.add('reveal');
+      observer.observe(element);
+    });
+  }
+})();
