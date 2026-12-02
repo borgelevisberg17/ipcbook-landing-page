@@ -1,19 +1,25 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-AO">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f2ec">
+    <meta name="description" content="Descubra o IPCbook: uma forma mais simples de explorar e organizar a biblioteca escolar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <title>IPCbook | App de Biblioteca Escolar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"/>
     <link rel="stylesheet" href="assets/css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="assets/css/premium.css">
 </head>
 <body>
+    <a class="skip-link" href="#home">Saltar para o conteúdo</a>
     <!-- Header -->
     <header class="header">
         <div class="container">
-            <nav class="nav">
-                <a href="#" class="logo">
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#home" class="logo" aria-label="IPCbook — início">
                     <img class="ipcbooklogo"src="assets/images/logo1.png" alt="logo do ipcbook" />
                     <span>IPCbook</span>
                 </a>
@@ -21,13 +27,13 @@
                     <li><a href="#features" class="nav-link">Recursos</a></li>
                     <li><a href="#how-it-works" class="nav-link">Como Funciona</a></li>
                     <li><a href="#testimonials" class="nav-link">Depoimentos</a></li>
-                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    
                 </ul>
                 <div class="nav-cta">
-                    <a href="#" class="btn btn-secondary">Login</a>
+                    <a href="#download" class="btn btn-secondary">Acesso ao app</a>
                     <a href="#download" class="btn btn-primary">Download</a>
                 </div>
-                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </nav>
@@ -35,21 +41,22 @@
     </header>
 
     <!-- Mobile Menu -->
-    <div class="overlay" id="overlay"></div>
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-menu-close" id="mobileMenuClose">
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Navegação móvel" aria-hidden="true">
+        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Fechar menu">
             <i class="fas fa-times"></i>
         </button>
         <ul class="mobile-nav-links">
             <li class="mobile-nav-link"><a href="#features">Recursos</a></li>
             <li class="mobile-nav-link"><a href="#how-it-works">Como Funciona</a></li>
             <li class="mobile-nav-link"><a href="#testimonials">Depoimentos</a></li>
-            <li class="mobile-nav-link"><a href="#faq">FAQ</a></li>
-            <li class="mobile-nav-link"><a href="#">Login</a></li>
+            
+            <li class="mobile-nav-link"><a href="#download">Acesso ao app</a></li>
             <li class="mobile-nav-link"><a href="#download">Download</a></li>
         </ul>
-    </div>
+    </nav>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
@@ -63,7 +70,7 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="assets/images/ipcbook8.png" alt="IPCbook App Screenshot">
+                    <img src="assets/images/ipcbook8.png" alt="Ecrã do aplicativo IPCbook" fetchpriority="high">
                     <div class="hero-badge badge-1">
                         <i class="fas fa-book"></i>
                         <span>+5000 Livros</span>
@@ -144,7 +151,7 @@
             <div class="screenshots-container">
                 <div class="screenshots-grid" style="display: flex; overflow-x: auto; gap: 20px; padding: 20px 0; scroll-snap-type: x mandatory;">
                     <div class="screenshot-item" style="flex: 0 0 280px; scroll-snap-align: start;">
-                        <img src="assets/images/ipcbook1.png" alt="App Screenshot" class="screenshot-img">
+                        <img src="assets/images/ipcbook1.png" alt="App Screenshot" class="screenshot-img" loading="lazy">
                     </div>
                     <div class="screenshot-item" style="flex: 0 0 280px; scroll-snap-align: start;">
                         <img src="assets/images/ipcbook4.png" alt="App Screenshot" class="screenshot-img">
@@ -231,7 +238,7 @@
             <p class="cta-subtitle">Baixe agora o IPCbook e descubra uma nova maneira de gerenciar e explorar o acervo da sua escola.</p>
             
             <div class="app-buttons">
-                <a href="#" class="app-button">
+                <a href="#download" class="app-button" aria-disabled="true" tabindex="-1" title="Link da loja ainda não configurado">
                     <i class="fab fa-google-play"></i>
                     <div>
                         <span>Disponível no</span>
@@ -249,18 +256,20 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <a href="#" class="footer-logo">
+                    <a href="#home" class="footer-logo" aria-label="IPCbook — início">
                         <img class="ipcbooklogo" src="assets/images/logo1.png" alt="logo do ipcbook" />
                         <span>IPCbook</span>
                     </a>
                     <p class="footer-description">Transformando bibliotecas escolares com tecnologia e inovação.</p>
                     <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <span class="social-link" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
                         <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
                         <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
                         <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
@@ -280,10 +289,10 @@
                 <div>
                     <h3 class="footer-title">Suporte</h3>
                     <ul class="footer-links">
-                        <li class="footer-link"><a href="#">FAQ</a></li>
-                        <li class="footer-link"><a href="#">Suporte Técnico</a></li>
-                        <li class="footer-link"><a href="#">Contato</a></li>
-                        <li class="footer-link"><a href="#">Política de Privacidade</a></li>
+                        
+                        <li class="footer-link"><a href="mailto:borgelevisberg@gmail.com?subject=Suporte%20IPCbook">Suporte Técnico</a></li>
+                        <li class="footer-link"><a href="mailto:borgelevisberg@gmail.com">Contato</a></li>
+                        
                     </ul>
                 </div>
 
@@ -305,12 +314,12 @@
             </div>
 
             <div class="copyright">
-                <p>&copy; 2023 Borge Levisberg. Todos os direitos reservados.</p>
+                <p>&copy; 2026 Borge Levisberg. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/script.js">
+    <script src="assets/js/script.js" defer>
 
     </script>
 </body>
