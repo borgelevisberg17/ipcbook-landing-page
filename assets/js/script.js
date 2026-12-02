@@ -58,7 +58,7 @@
   });
 
   mobileMenu?.querySelectorAll('a[href]').forEach((link) => {
-    link.addEventListener('click', () => closeMenu(false));
+    link.addEventListener('click', () => closeMenu(true));
   });
 
   // Header state is updated once on load and then on passive scroll.
@@ -76,7 +76,7 @@
       const target = document.getElementById(decodeURIComponent(targetId.slice(1)));
       if (!target) return;
       event.preventDefault();
-      if (isMenuOpen()) closeMenu(false);
+      if (isMenuOpen()) closeMenu(true);
       target.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
         block: 'start'
