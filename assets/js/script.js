@@ -87,7 +87,7 @@
 
   // Reveal key groups only; each group enters as one visual unit.
   const revealTargets = document.querySelectorAll(
-    '.hero-content, .hero-image, .feature-card, .screenshot-item, .step-card, .testimonial-card, .cta-title, .cta-subtitle, .app-buttons'
+    '.cta-title, .cta-subtitle, .app-buttons'
   );
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver((entries, instance) => {
@@ -102,5 +102,19 @@
       element.classList.add('reveal');
       observer.observe(element);
     });
+  }
+
+  // Story: the phone screen follows the feature in the reading zone.
+  const items = [...document.querySelectorAll('.story-item')];
+  const screens = [...document.querySelectorAll('#storyScreens img')];
+  if (items.length && 'IntersectionObserver' in window) {
+    const setActive = (i) => {
+      items.forEach((el, k) => el.classList.toggle('is-active', k === i));
+      screens.forEach((el, k) => el.classList.toggle('is-active', k === i));
+    };
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(items.indexOf(e.target)); });
+    }, { rootMargin: '-42% 0px -48% 0px' });
+    items.forEach((el) => spy.observe(el));
   }
 })();
